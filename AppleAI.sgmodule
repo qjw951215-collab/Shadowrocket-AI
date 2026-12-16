@@ -1,5 +1,5 @@
-#!name=Apple Intelligence & OpenAI
-#!desc=Siri、Apple 搜索与 AI 统一使用美国01中继
+#!name=Siri AI + OpenAI
+#!desc=Apple Intelligence & ChatGPT 分流，目标节点：🇺🇸 美国01-[中继]
 
 [Rule]
 DOMAIN,guzzoni.apple.com,🇺🇸 美国01-[中继]
@@ -8,12 +8,27 @@ DOMAIN,apple-relay.cloudflare.com,🇺🇸 美国01-[中继]
 DOMAIN,apple-relay.fastly-edge.com,🇺🇸 美国01-[中继]
 DOMAIN,apple-relay.apple.com,🇺🇸 美国01-[中继]
 DOMAIN,cp4.cloudflare.com,🇺🇸 美国01-[中继]
+DOMAIN,mask-api.icloud.com,🇺🇸 美国01-[中继]
+DOMAIN,mask-api.fe2.apple-dns.net,🇺🇸 美国01-[中继]
+DOMAIN,apple-relay.akamaized.net,🇺🇸 美国01-[中继]
+DOMAIN,apple-relay.mask.apple-dns.net,🇺🇸 美国01-[中继]
+DOMAIN,apple-carry-relay.cloudflare.com,🇺🇸 美国01-[中继]
+DOMAIN,api-siri-prod.apple.com,🇺🇸 美国01-[中继]
+DOMAIN,seed.siri.apple.com,🇺🇸 美国01-[中继]
+DOMAIN,gspe1-ssl.ls.apple.com,🇺🇸 美国01-[中继]
+DOMAIN,gateway.icloud.com,🇺🇸 美国01-[中继]
+DOMAIN,probe.icloud.com,🇺🇸 美国01-[中继]
+DOMAIN,metrics.icloud.com,🇺🇸 美国01-[中继]
+DOMAIN-SUFFIX,ubiq.icloud.com,🇺🇸 美国01-[中继]
 DOMAIN,humb.apple.com,🇺🇸 美国01-[中继]
+
+# OpenAI / ChatGPT
 DOMAIN-SUFFIX,openai.com,🇺🇸 美国01-[中继]
 DOMAIN-SUFFIX,chatgpt.com,🇺🇸 美国01-[中继]
 DOMAIN-SUFFIX,oaistatic.com,🇺🇸 美国01-[中继]
 DOMAIN-SUFFIX,oaiusercontent.com,🇺🇸 美国01-[中继]
 DOMAIN-SUFFIX,oaistatsig.com,🇺🇸 美国01-[中继]
+DOMAIN-SUFFIX,chat.com,🇺🇸 美国01-[中继]
 DOMAIN,api.openai.com,🇺🇸 美国01-[中继]
 DOMAIN,platform.openai.com,🇺🇸 美国01-[中继]
 DOMAIN,cdn.platform.openai.com,🇺🇸 美国01-[中继]
