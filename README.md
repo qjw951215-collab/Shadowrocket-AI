@@ -20,3 +20,13 @@ iCloud 的 icloud.com、icloud.com.cn、icloudcdn.com、icloud-content.com 及�
 [工作流](.github/workflows/shadowrocket.yml) 每天北京时间 04:17 检查 Apple 和 OpenAI 网络文档，在固定规则基础上合并允许范围内的域名。抓取失败时保留上次版本。可在 Actions → Update Shadowrocket 手动运行。
 
 要永久调整节点，请修改工作流中的 `node` 以及模块描述。直接修改生成的模块会在后续更新时被覆盖。
+
+## 可选模块 · 轻量去广告
+
+在「配置 → 模块 → ＋」单独添加下方地址，保留原 AI 模块并使用「配置」路由。
+
+~~~
+https://raw.githubusercontent.com/qjw951215-collab/Shadowrocket-AI/main/AdBlockLite.sgmodule
+~~~
+
+仅按完整主机名拦截部分广告，无需证书、脚本或 HTTPS 解密。此清单独立维护，不随 AI 规则每日更新。同域视频广告可能仍会显示。若应用无法加载奖励广告或其他功能出现异常，先停用「轻量去广告」再重试。
