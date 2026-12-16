@@ -1,0 +1,105 @@
+name: Update Shadowrocket
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/shadowrocket.yml']
+  schedule:
+    - cron: '17 20 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: shadowrocket-update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Collect official domains
+        shell: bash
+        run: |
+          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import re
+          from pathlib import Path
+          from urllib.request import Request, urlopen
+
+          def hosts(url, marker):
+              with urlopen(Request(url, headers={"User-Agent":"Mozilla/5.0"}), timeout=35) as r:
+                  page = r.read().decode()
+              groups = re.findall(r'<(table|ul)\b[^>]*>(.*?)</\1>', page, re.S | re.I)
+              block = next(body for _, body in groups if marker in body)
+              names = {s.lower() for s in re.sub('<[^>]+>', ' ', block).split()
+                       if re.fullmatch(r'(?:\*\.)?(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}', s)}
+              if not 3 <= len(names) <= 150:
+                  raise ValueError("Unexpected domain list")
+              return names
+
+          apple = hosts("https://support.apple.com/en-us/101555", "apple-relay.apple.com")
+          openai = hosts("https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps", "*.oaistatic.com")
+          rules = """
+          DOMAIN,apple-relay.cloudflare.com
+          DOMAIN,apple-relay.fastly-edge.com
+          DOMAIN,apple-relay.apple.com
+          DOMAIN,cp4.cloudflare.com
+          DOMAIN,humb.apple.com
+          DOMAIN-SUFFIX,openai.com
+          DOMAIN-SUFFIX,chatgpt.com
+          DOMAIN-SUFFIX,oaistatic.com
+          DOMAIN-SUFFIX,oaiusercontent.com
+          DOMAIN-SUFFIX,oaistatsig.com
+          DOMAIN,api.openai.com
+          DOMAIN,platform.openai.com
+          DOMAIN,cdn.platform.openai.com
+          DOMAIN,cdn.openaimerge.com
+          DOMAIN-SUFFIX,auth.openai.com
+          DOMAIN,auth0.openai.com
+          DOMAIN,setup.auth.openai.com
+          DOMAIN,ws.chatgpt.com
+          DOMAIN,challenges.cloudflare.com
+          DOMAIN-SUFFIX,workos.com
+          DOMAIN-SUFFIX,workoscdn.com
+          DOMAIN,workos.imgix.net
+          DOMAIN,js.stripe.com
+          DOMAIN,rum.browser-intake-datadoghq.com
+          DOMAIN,o207216.ingest.sentry.io
+          DOMAIN,o33249.ingest.sentry.io
+          """.split()
+          def matches(name, roots):
+              return any(name == root or name.endswith("." + root) for root in roots)
+
+          for source, roots in [(apple, ["apple.com", "icloud.com"]),
+                                (openai, ["openai.com", "chatgpt.com", "oaistatic.com",
+                                          "oaiusercontent.com", "oaistatsig.com", "openaimerge.com"])]:
+              for host in sorted(source):
+                  name = host.removeprefix("*.")
+                  if matches(name, ["guzzoni.apple.com", "smoot.apple.com"]):
+                      continue
+                  wildcard = name != host
+                  if matches(name, [r.split(",")[1] for r in rules if r.startswith("DOMAIN-SUFFIX,")]):
+                      continue
+                  if not wildcard and "DOMAIN," + name in rules:
+                      continue
+                  if not matches(name, roots) or name in ("apple.com", "icloud.com"):
+                      print("Review:", host)
+                      continue
+                  rules.append(("DOMAIN-SUFFIX," if wildcard else "DOMAIN,") + name)
+          node = "🇺🇸 美国01-[中继]"
+          module = [
+              "#!name=Apple Intelligence & OpenAI",
+              "#!desc=Siri、Apple 搜索与 AI 统一使用美国01中继",
+              "",
+              "[Rule]",
+              f"DOMAIN,guzzoni.apple.com,{node}",
+              f"DOMAIN-SUFFIX,smoot.apple.com,{node}",
+          ]
+          module.extend(f"{rule},{node}" for rule in rules)
+          Path("AppleAI.sgmodule").write_text("\n".join(module) + "\n", encoding="utf-8")
+          PY
+      - name: Publish changes
+        run: |
+          git add AppleAI.sgmodule
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Update Shadowrocket domain rules'
+          git push origin HEAD:main
