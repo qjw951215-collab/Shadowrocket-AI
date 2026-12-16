@@ -90,10 +90,12 @@ jobs:
                       print("Review:", host)
                       continue
                   rules.append(("DOMAIN-SUFFIX," if wildcard else "DOMAIN,") + name)
-          node = "🇺🇸 美国01-[中继]"
+          node = "{{{固定出口}}}"
           module = [
               "#!name=Siri AI + OpenAI",
-              f"#!desc=iCloud 直连，Siri 与 ChatGPT 使用{node}",
+              "#!desc=iCloud 直连，Siri 与 ChatGPT 共用固定出口，请在编辑参数中核对节点名",
+              "#!arguments=固定出口:🇺🇸 美国01-[中继]",
+              "#!arguments-desc=固定出口：填写本机完整节点名或手动策略组名，保留空格和符号。请勿填写订阅链接。",
               "",
               "[Rule]",
               "DOMAIN-SUFFIX,icloud.com,DIRECT",

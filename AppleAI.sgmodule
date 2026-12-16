@@ -1,5 +1,7 @@
 #!name=Siri AI + OpenAI
-#!desc=iCloud 直连，Siri 与 ChatGPT 使用🇺🇸 美国01-[中继]
+#!desc=iCloud 直连，Siri 与 ChatGPT 共用固定出口，请在编辑参数中核对节点名
+#!arguments=固定出口:🇺🇸 美国01-[中继]
+#!arguments-desc=固定出口：填写本机完整节点名或手动策略组名，保留空格和符号。请勿填写订阅链接。
 
 [Rule]
 DOMAIN-SUFFIX,icloud.com,DIRECT
@@ -8,40 +10,40 @@ DOMAIN-SUFFIX,icloudcdn.com,DIRECT
 DOMAIN-SUFFIX,icloud-content.com,DIRECT
 DOMAIN,mask-api.fe2.apple-dns.net,DIRECT
 
-DOMAIN,guzzoni.apple.com,🇺🇸 美国01-[中继]
-DOMAIN-SUFFIX,smoot.apple.com,🇺🇸 美国01-[中继]
-DOMAIN,apple-relay.cloudflare.com,🇺🇸 美国01-[中继]
-DOMAIN,apple-relay.fastly-edge.com,🇺🇸 美国01-[中继]
-DOMAIN,apple-relay.apple.com,🇺🇸 美国01-[中继]
-DOMAIN,cp4.cloudflare.com,🇺🇸 美国01-[中继]
-DOMAIN,apple-relay.akamaized.net,🇺🇸 美国01-[中继]
-DOMAIN,apple-relay.mask.apple-dns.net,🇺🇸 美国01-[中继]
-DOMAIN,apple-carry-relay.cloudflare.com,🇺🇸 美国01-[中继]
-DOMAIN,api-siri-prod.apple.com,🇺🇸 美国01-[中继]
-DOMAIN,seed.siri.apple.com,🇺🇸 美国01-[中继]
-DOMAIN,gspe1-ssl.ls.apple.com,🇺🇸 美国01-[中继]
-DOMAIN,humb.apple.com,🇺🇸 美国01-[中继]
+DOMAIN,guzzoni.apple.com,{{{固定出口}}}
+DOMAIN-SUFFIX,smoot.apple.com,{{{固定出口}}}
+DOMAIN,apple-relay.cloudflare.com,{{{固定出口}}}
+DOMAIN,apple-relay.fastly-edge.com,{{{固定出口}}}
+DOMAIN,apple-relay.apple.com,{{{固定出口}}}
+DOMAIN,cp4.cloudflare.com,{{{固定出口}}}
+DOMAIN,apple-relay.akamaized.net,{{{固定出口}}}
+DOMAIN,apple-relay.mask.apple-dns.net,{{{固定出口}}}
+DOMAIN,apple-carry-relay.cloudflare.com,{{{固定出口}}}
+DOMAIN,api-siri-prod.apple.com,{{{固定出口}}}
+DOMAIN,seed.siri.apple.com,{{{固定出口}}}
+DOMAIN,gspe1-ssl.ls.apple.com,{{{固定出口}}}
+DOMAIN,humb.apple.com,{{{固定出口}}}
 
 # OpenAI / ChatGPT
-DOMAIN-SUFFIX,openai.com,🇺🇸 美国01-[中继]
-DOMAIN-SUFFIX,chatgpt.com,🇺🇸 美国01-[中继]
-DOMAIN-SUFFIX,oaistatic.com,🇺🇸 美国01-[中继]
-DOMAIN-SUFFIX,oaiusercontent.com,🇺🇸 美国01-[中继]
-DOMAIN-SUFFIX,oaistatsig.com,🇺🇸 美国01-[中继]
-DOMAIN-SUFFIX,chat.com,🇺🇸 美国01-[中继]
-DOMAIN,api.openai.com,🇺🇸 美国01-[中继]
-DOMAIN,platform.openai.com,🇺🇸 美国01-[中继]
-DOMAIN,cdn.platform.openai.com,🇺🇸 美国01-[中继]
-DOMAIN,cdn.openaimerge.com,🇺🇸 美国01-[中继]
-DOMAIN-SUFFIX,auth.openai.com,🇺🇸 美国01-[中继]
-DOMAIN,auth0.openai.com,🇺🇸 美国01-[中继]
-DOMAIN,setup.auth.openai.com,🇺🇸 美国01-[中继]
-DOMAIN,ws.chatgpt.com,🇺🇸 美国01-[中继]
-DOMAIN,challenges.cloudflare.com,🇺🇸 美国01-[中继]
-DOMAIN-SUFFIX,workos.com,🇺🇸 美国01-[中继]
-DOMAIN-SUFFIX,workoscdn.com,🇺🇸 美国01-[中继]
-DOMAIN,workos.imgix.net,🇺🇸 美国01-[中继]
-DOMAIN,js.stripe.com,🇺🇸 美国01-[中继]
-DOMAIN,rum.browser-intake-datadoghq.com,🇺🇸 美国01-[中继]
-DOMAIN,o207216.ingest.sentry.io,🇺🇸 美国01-[中继]
-DOMAIN,o33249.ingest.sentry.io,🇺🇸 美国01-[中继]
+DOMAIN-SUFFIX,openai.com,{{{固定出口}}}
+DOMAIN-SUFFIX,chatgpt.com,{{{固定出口}}}
+DOMAIN-SUFFIX,oaistatic.com,{{{固定出口}}}
+DOMAIN-SUFFIX,oaiusercontent.com,{{{固定出口}}}
+DOMAIN-SUFFIX,oaistatsig.com,{{{固定出口}}}
+DOMAIN-SUFFIX,chat.com,{{{固定出口}}}
+DOMAIN,api.openai.com,{{{固定出口}}}
+DOMAIN,platform.openai.com,{{{固定出口}}}
+DOMAIN,cdn.platform.openai.com,{{{固定出口}}}
+DOMAIN,cdn.openaimerge.com,{{{固定出口}}}
+DOMAIN-SUFFIX,auth.openai.com,{{{固定出口}}}
+DOMAIN,auth0.openai.com,{{{固定出口}}}
+DOMAIN,setup.auth.openai.com,{{{固定出口}}}
+DOMAIN,ws.chatgpt.com,{{{固定出口}}}
+DOMAIN,challenges.cloudflare.com,{{{固定出口}}}
+DOMAIN-SUFFIX,workos.com,{{{固定出口}}}
+DOMAIN-SUFFIX,workoscdn.com,{{{固定出口}}}
+DOMAIN,workos.imgix.net,{{{固定出口}}}
+DOMAIN,js.stripe.com,{{{固定出口}}}
+DOMAIN,rum.browser-intake-datadoghq.com,{{{固定出口}}}
+DOMAIN,o207216.ingest.sentry.io,{{{固定出口}}}
+DOMAIN,o33249.ingest.sentry.io,{{{固定出口}}}
