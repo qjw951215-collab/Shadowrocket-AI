@@ -13,7 +13,7 @@ https://raw.githubusercontent.com/qjw951215-collab/Shadowrocket-AI/main/AppleAI.
 3. 如已使用 Apple-ai 仓库的旧模块，停用旧版后再启用新版，避免重复匹配。
 4. 全局路由选择 **配置**，重新连接。在连接记录中核对 `guzzoni.apple.com`、`apple-relay.apple.com` 和 `chatgpt.com` 的实际出口。
 
-部分 iCloud、定位、验证和支付域名也走该节点，可能影响其他应用。请在客户端更新模块以获取最新版本。规则无法保证节点可用或设备支持 ChatGPT 扩展。
+iCloud 的 icloud.com、icloud.com.cn、icloudcdn.com、icloud-content.com 及其子域名和 mask-api.fe2.apple-dns.net 使用 DIRECT。部分定位、验证和支付域名也走该节点，可能影响其他应用。请在客户端更新模块以获取最新版本。规则无法保证节点可用或设备支持 ChatGPT 扩展。
 
 ## 更新机制
 
