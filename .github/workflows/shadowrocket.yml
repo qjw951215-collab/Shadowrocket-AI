@@ -93,9 +93,9 @@ jobs:
           node = "{{{固定出口}}}"
           module = [
               "#!name=Siri AI + OpenAI",
-              "#!desc=iCloud、Siri 与 ChatGPT 共用固定出口，请在编辑参数中核对节点名",
-              "#!arguments=固定出口:🇺🇸 美国01-[中继]",
-              "#!arguments-desc=固定出口：填写本机完整节点名或手动策略组名，保留空格和符号。请勿填写订阅链接。",
+              "#!desc=iCloud、Siri 与 ChatGPT 共用代理，可在编辑参数中更换节点",
+              "#!arguments=固定出口:PROXY",
+              "#!arguments-desc=固定出口：填写完整节点名或手动策略组名，保留空格和符号。默认 PROXY 跟随首页节点。",
               "",
               "[Rule]",
               f"DOMAIN-SUFFIX,icloud.com,{node}",
