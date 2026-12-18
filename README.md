@@ -1,34 +1,39 @@
-# Shadowrocket · iCloud、Siri 和 ChatGPT 分流
+# Shadowrocket · Siri AI 和 Apple 服务双出口
 
-iCloud、Siri 语音、听写、Apple 搜索、Apple Intelligence 云端请求及 ChatGPT 共用模块参数「固定出口」指定的代理。模块仅提供分流规则，不含节点。
+两项参数均默认为 `PROXY`，使用首页选择的代理。填入不同节点名或手动策略组名即可分开选择，无需在仓库中配置节点。
 
-## 模块订阅地址
+| 编辑参数 | 负责的服务 | 默认值 |
+| --- | --- | --- |
+| 固定出口 | Siri、听写、Apple 搜索、Apple 智能、ChatGPT | `PROXY` |
+| Apple出口 | iCloud、App Store、Apple Music、系统更新和其他已列出的 Apple 服务 | `PROXY` |
+
+## 更新与设置
+
+已订阅的用户在 **配置 → 模块** 刷新原来的 **Siri AI + OpenAI**。新用户可用下面的地址添加模块。
 
 ~~~
 https://raw.githubusercontent.com/qjw951215-collab/Shadowrocket-AI/main/AppleAI.sgmodule
 ~~~
 
-## 指定节点
+1. 打开 **Siri AI + OpenAI → 编辑参数**。旧版「固定出口」继续负责 AI 服务。更新后检查该值，新参数「Apple出口」默认跟随首页。
+2. 分别填写本机完整节点名或已存在的策略组名，保留名称中的空格和符号。也可以保留 `PROXY`。不要填写订阅链接或密码。模块不会自动创建节点或策略组。
+3. 保存并启用模块，首页「全局路由」选择 **配置**，断开并重新连接。若同时使用其他模块，从上到下排为 **综合去广告 → Siri AI + OpenAI → 国内直连**，避免 `.cn` 直连规则优先匹配。
+4. 在 **配置 → 测试规则** 检查匹配结果，再到连接记录核对实际出口。若节点改名或失效，请重新检查参数。
 
-1. 新用户进入 **配置 → 模块 → ＋**，粘贴上面的地址并下载。已安装的用户直接刷新原模块。若同时安装了 Apple-ai 旧模块，请先停用旧版。
-2. 点 **Siri AI + OpenAI → 编辑参数 → 固定出口**，填入首页节点详情中的完整节点名，保留名称中的空格和符号。也可以填写已有的手动策略组名，在组内选择节点。请勿填写订阅链接或密码。
-3. 默认值 `PROXY` 跟随首页选中的节点。要让模块独立于首页选择，请在「固定出口」中填写具体节点名。已安装的用户更新后可在此处核对之前保存的值。
-4. 保存并启用模块，全局路由选择 **配置**，重新连接。同步 iCloud、使用 Siri 和 ChatGPT 后，在连接记录中核对 `gateway.icloud.com`、`guzzoni.apple.com`、`apple-relay.apple.com` 和 `chatgpt.com` 的实际出口。节点改名或失效后请重新检查参数，固定节点无法保证公网 IP 不变。
+两项都填 `PROXY` 时通常使用同一首页节点。要保持 AI 的独立出口，可只把「固定出口」填成指定节点名。照片同步、备份和系统更新可能消耗较多代理流量，如需普通 Apple 服务直连，可把「Apple出口」单独改为 `DIRECT`。
 
-`icloud.com`、`icloud.com.cn`、`icloudcdn.com`、`icloud-content.com` 及其子域名，以及 `mask-api.fe2.apple-dns.net` 均使用固定出口。iCloud 照片、云盘同步和备份可能消耗较多代理流量。如果启用了「国内直连」模块，请将本模块排在它前面，避免 `icloud.com.cn` 被 `.cn` 直连规则优先匹配。
+## 检查分流
 
-部分定位、验证和支付域名也走该节点，可能影响其他应用。请在客户端更新模块以获取最新版本。规则无法保证节点可用或设备支持 ChatGPT 扩展。
+Siri AI 规则排在普通 Apple 规则前面。部分地区判断、登录验证和支付域名也走「固定出口」，可能影响其他应用。
 
-## 验证分流
-
-进入 Shadowrocket 的 **配置 → 测试规则**，按下面的例子核对命中的策略。填写节点名后，实际出口还要在连接记录中确认。
-
-| 测试域名 | 预期结果 |
+| 测试域名 | 预期策略 |
 | --- | --- |
-| `guzzoni.apple.com`、`seed.siri.apple.com`、`cp4.cloudflare.com` | 使用「固定出口」 |
-| `gateway.icloud.com`、`www.icloud.com.cn` | 使用「固定出口」。若后者显示直连，请检查模块顺序 |
-| `api.openai.com`、`setup.auth.openai.com`、`ws.chatgpt.com` | 由 `openai.com` 和 `chatgpt.com` 后缀规则覆盖 |
-| `www.12306.cn`、`www.apple.com` | 交给其他规则或主配置 |
+| `guzzoni.apple.com`、`seed.siri.apple.com`、`gspe1-ssl.ls.apple.com` | 固定出口 |
+| `apple-relay.apple.com`、`apple-relay.cloudflare.com`、`cp4.cloudflare.com` | 固定出口 |
+| `api.openai.com`、`chatgpt.com` | 固定出口 |
+| `gateway.icloud.com`、`www.icloud.com.cn`、`uts-api.itunes.apple.com` | Apple出口 |
+| `apps.apple.com`、`music.apple.com`、`updates.cdn-apple.com` | Apple出口 |
+| `www.12306.cn` | 交给其他规则或主配置 |
 
 规则测试只能检查匹配结果。它无法验证节点连通性、Apple 服务可用性或 Siri AI 每日额度。
 

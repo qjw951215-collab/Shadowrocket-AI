@@ -1,16 +1,9 @@
 #!name=Siri AI + OpenAI
-#!desc=iCloud、Siri 与 ChatGPT 共用代理，可在编辑参数中更换节点
-#!arguments=固定出口:PROXY
-#!arguments-desc=固定出口：填写完整节点名或手动策略组名，保留空格和符号。默认 PROXY 跟随首页节点。
+#!desc=Siri AI、ChatGPT 和普通 Apple 服务可在编辑参数中分别选择出口
+#!arguments=固定出口:PROXY,Apple出口:PROXY
+#!arguments-desc=固定出口：Siri、Apple 智能和 ChatGPT。\nApple出口：iCloud、App Store、Apple Music 和系统更新。\n两项均可填写完整节点名或策略组名，默认 PROXY 跟随首页节点。
 
 [Rule]
-# iCloud
-DOMAIN-SUFFIX,icloud.com,{{{固定出口}}}
-DOMAIN-SUFFIX,icloud.com.cn,{{{固定出口}}}
-DOMAIN-SUFFIX,icloudcdn.com,{{{固定出口}}}
-DOMAIN-SUFFIX,icloud-content.com,{{{固定出口}}}
-DOMAIN,mask-api.fe2.apple-dns.net,{{{固定出口}}}
-
 # Siri 与 Apple 搜索
 DOMAIN,guzzoni.apple.com,{{{固定出口}}}
 DOMAIN,guzzoni-apple-com.v.aaplimg.com,{{{固定出口}}}
@@ -47,3 +40,25 @@ DOMAIN,js.stripe.com,{{{固定出口}}}
 DOMAIN,rum.browser-intake-datadoghq.com,{{{固定出口}}}
 DOMAIN,o207216.ingest.sentry.io,{{{固定出口}}}
 DOMAIN,o33249.ingest.sentry.io,{{{固定出口}}}
+
+# iCloud、App Store、Apple Music 和系统更新
+DOMAIN-SUFFIX,apple.com,{{{Apple出口}}}
+DOMAIN-SUFFIX,apple.com.cn,{{{Apple出口}}}
+DOMAIN-SUFFIX,apple.cn,{{{Apple出口}}}
+DOMAIN-SUFFIX,apple-dns.net,{{{Apple出口}}}
+DOMAIN-SUFFIX,aaplimg.com,{{{Apple出口}}}
+DOMAIN-SUFFIX,icloud.com,{{{Apple出口}}}
+DOMAIN-SUFFIX,icloud.com.cn,{{{Apple出口}}}
+DOMAIN-SUFFIX,icloudcdn.com,{{{Apple出口}}}
+DOMAIN-SUFFIX,icloud-content.com,{{{Apple出口}}}
+DOMAIN-SUFFIX,apple-cloudkit.com,{{{Apple出口}}}
+DOMAIN-SUFFIX,apple-livephotoskit.com,{{{Apple出口}}}
+DOMAIN-SUFFIX,apzones.com,{{{Apple出口}}}
+DOMAIN-SUFFIX,me.com,{{{Apple出口}}}
+DOMAIN-SUFFIX,mac.com,{{{Apple出口}}}
+DOMAIN-SUFFIX,mzstatic.com,{{{Apple出口}}}
+DOMAIN-SUFFIX,itunes.com,{{{Apple出口}}}
+DOMAIN-SUFFIX,appstore.com,{{{Apple出口}}}
+DOMAIN-SUFFIX,applemusic.com,{{{Apple出口}}}
+DOMAIN-SUFFIX,cdn-apple.com,{{{Apple出口}}}
+DOMAIN,appldnld.apple.com.edgesuite.net,{{{Apple出口}}}
