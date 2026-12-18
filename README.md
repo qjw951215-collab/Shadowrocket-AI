@@ -1,5 +1,10 @@
 # Shadowrocket · Siri AI 和 Apple 服务双出口
 
+Shadowrocket module for separate Siri, Apple Intelligence, ChatGPT and Apple service routing using configurable outbound policies.
+
+**快速入口 / Quick links：** [模块订阅](https://raw.githubusercontent.com/qjw951215-collab/Shadowrocket-AI/main/AppleAI.sgmodule) · [Stash 对应版](https://github.com/qjw951215-collab/Apple-ai)
+
+
 两项参数默认为 `PROXY`，跟随首页选择的代理。要分开走两个节点，直接在「编辑参数」里分别填写本机节点的完整名称，无需创建代理分组。
 
 | 编辑参数 | 负责的服务 | 默认值 |
@@ -58,3 +63,10 @@ Siri AI 规则排在普通 Apple 规则前面。部分地区判断、登录验�
 更换节点只需修改本机模块参数。仓库自动更新时保留参数模板，更新后请核对实际出口。
 
 固定规则维护在 [build.py](build.py)。本地运行 `python3 build.py && python3 -m unittest -v` 可重新生成并测试模块。测试覆盖域名边界、重复匹配、节点参数和文档格式异常。
+
+
+## 支持与反馈 / Support
+
+如果项目对你有帮助，欢迎在仓库右上角点击 ⭐ Star，方便之后找到更新。If this project helps, consider starring it. [反馈问题 / Issues](https://github.com/qjw951215-collab/Shadowrocket-AI/issues) 时请不要附上账号、密码或私有订阅地址。
+
+**相关项目 / Related projects：** [Apple-ai](https://github.com/qjw951215-collab/Apple-ai) · [Shadowrocket-CN](https://github.com/qjw951215-collab/Shadowrocket-CN) · [Shadowrocket-Stash-AdBlock](https://github.com/qjw951215-collab/Shadowrocket-Stash-AdBlock)
