@@ -60,8 +60,8 @@ class SubscriptionTests(unittest.TestCase):
 
     def test_apple_routes(self):
         hosts = """
-            mask-api.icloud.com mask-api.fe2.apple-dns.net ubiq.icloud.com gateway.icloud.com
-            probe.icloud.com metrics.icloud.com p107-caldav.icloud.com www.icloud.com.cn
+            p107-caldav.icloud.com www.icloud.com.cn icloud.com mask.icloud.com
+            ping.ubiq-test.icloud.com sub.gateway.icloud.com sub.mask-api.fe2.apple-dns.net
             cdn.icloudcdn.com photos.icloud-content.com api.apple-cloudkit.com
             apps.apple.com music.apple.com uts-api.itunes.apple.com is1.mzstatic.com
             mesu.apple.com updates.cdn-apple.com appldnld.apple.com.edgesuite.net
@@ -78,13 +78,23 @@ class SubscriptionTests(unittest.TestCase):
                      "other.safebrowsing.apple", "other.networking.apple"):
             self.assertIsNone(lookup(self.rules, name), name)
 
+    def test_icloud_exceptions_with_apple_direct(self):
+        rules = parse(self.module.replace(build.AI_POLICY, "AI").replace(build.APPLE_POLICY, "DIRECT"))
+        for name in ("mask-api.icloud.com", "mask-api.fe2.apple-dns.net", "gateway.icloud.com",
+                     "probe.icloud.com", "metrics.icloud.com", "ubiq.icloud.com", "sync.ubiq.icloud.com"):
+            self.assertEqual(lookup(rules, name), "AI", name)
+        for name in ("p107-caldav.icloud.com", "uts-api.itunes.apple.com", "apps.apple.com",
+                     "updates.cdn-apple.com", "notubiq.icloud.com", "sub.metrics.icloud.com"):
+            self.assertEqual(lookup(rules, name), "DIRECT", name)
+
     def test_independent_choices(self):
         for ai, apple in [("PROXY", "PROXY"), ("AI", "Apple"), ("AI", "DIRECT"),
                           ("🇺🇸 测试节点 01-[中继]", "PROXY"), ("PROXY", "测试节点 02"), ("测试节点 01", "测试节点 02")]:
             rules = parse(self.module.replace(build.AI_POLICY, ai).replace(build.APPLE_POLICY, apple))
-            for name in ("apple-relay.apple.com", "guzzoni.apple.com", "chatgpt.com"):
+            for name in ("apple-relay.apple.com", "guzzoni.apple.com", "chatgpt.com",
+                         "gateway.icloud.com", "sync.ubiq.icloud.com"):
                 self.assertEqual(lookup(rules, name), ai)
-            for name in ("gateway.icloud.com", "music.apple.com", "apps.apple.com",
+            for name in ("p107-caldav.icloud.com", "music.apple.com", "apps.apple.com",
                          "token.safebrowsing.apple", "app-site-association.networking.apple",
                          "example.apple-mapkit.com"):
                 self.assertEqual(lookup(rules, name), apple)

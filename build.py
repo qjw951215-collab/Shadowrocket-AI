@@ -12,7 +12,7 @@ APPLE_POLICY = "{{{Apple出口}}}"
 HEADER = r"""#!name=Siri AI + OpenAI
 #!desc=Siri AI、ChatGPT 和普通 Apple 服务可在编辑参数中分别选择出口
 #!arguments=固定出口:PROXY,Apple出口:PROXY
-#!arguments-desc=固定出口：Siri、Apple 智能和 ChatGPT。\nApple出口：iCloud、App Store、Apple Music 和系统更新。\n两项均可填写完整节点名或策略组名，默认 PROXY 跟随首页节点。
+#!arguments-desc=固定出口：Siri、Apple 智能、ChatGPT 和 6 条 iCloud 例外。\nApple出口：其余 iCloud、App Store、Apple Music 和系统更新。\n两项均可填写完整节点名或策略组名，默认 PROXY 跟随首页节点。
 
 [Rule]"""
 
@@ -34,6 +34,14 @@ DOMAIN,apple-relay.akamaized.net
 DOMAIN,apple-relay.mask.apple-dns.net
 DOMAIN,apple-carry-relay.cloudflare.com
 DOMAIN,humb.apple.com
+
+# 原版 iCloud 例外，优先于通用 iCloud 和 Apple DNS 规则
+DOMAIN,mask-api.icloud.com
+DOMAIN,mask-api.fe2.apple-dns.net
+DOMAIN,gateway.icloud.com
+DOMAIN,probe.icloud.com
+DOMAIN,metrics.icloud.com
+DOMAIN-SUFFIX,ubiq.icloud.com
 
 # OpenAI / ChatGPT
 DOMAIN-SUFFIX,openai.com

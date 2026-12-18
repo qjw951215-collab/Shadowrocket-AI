@@ -4,8 +4,8 @@
 
 | 编辑参数 | 负责的服务 | 默认值 |
 | --- | --- | --- |
-| 固定出口 | Siri、听写、Apple 搜索、Apple 智能、ChatGPT | `PROXY` |
-| Apple出口 | iCloud、App Store、Apple Music、系统更新和其他已列出的 Apple 服务 | `PROXY` |
+| 固定出口 | Siri、听写、Apple 搜索、Apple 智能、ChatGPT 和下列 6 条 iCloud 例外 | `PROXY` |
+| Apple出口 | 其余 iCloud、App Store、Apple Music、系统更新和其他已列出的 Apple 服务 | `PROXY` |
 
 ## 更新与设置
 
@@ -24,6 +24,16 @@ https://raw.githubusercontent.com/qjw951215-collab/Shadowrocket-AI/main/AppleAI.
 
 两项都填 `PROXY` 时通常使用同一首页节点。要保持 AI 的独立出口，可只把「固定出口」填成指定节点名。照片同步、备份和系统更新可能消耗较多代理流量，如需普通 Apple 服务直连，可把「Apple出口」单独改为 `DIRECT`。
 
+## Apple 出口直连时
+
+把「Apple出口」设置为 `DIRECT` 时，以下 6 条规则仍使用「固定出口」，与原版 Siri 分流保持一致。只对 `ubiq.icloud.com` 使用后缀匹配，其余 5 条仅匹配列出的主机。
+
+- `mask-api.icloud.com`、`mask-api.fe2.apple-dns.net`
+- `gateway.icloud.com`、`probe.icloud.com`、`metrics.icloud.com`
+- `ubiq.icloud.com` 及其子域名
+
+这些域名也会承载其他 iCloud 请求，可能产生代理流量。若 Siri 仍提示每日请求上限，可先把「Apple出口」改回 `PROXY`，重连后用同一问题对比。
+
 ## 检查分流
 
 Siri AI 规则排在普通 Apple 规则前面。部分地区判断、登录验证和支付域名也走「固定出口」，可能影响其他应用。
@@ -33,7 +43,8 @@ Siri AI 规则排在普通 Apple 规则前面。部分地区判断、登录验�
 | `guzzoni.apple.com`、`seed.siri.apple.com`、`gspe1-ssl.ls.apple.com` | 固定出口 |
 | `apple-relay.apple.com`、`apple-relay.cloudflare.com`、`cp4.cloudflare.com` | 固定出口 |
 | `api.openai.com`、`chatgpt.com` | 固定出口 |
-| `gateway.icloud.com`、`www.icloud.com.cn`、`uts-api.itunes.apple.com` | Apple出口 |
+| `gateway.icloud.com`、`sync.ubiq.icloud.com` | 固定出口 |
+| `p107-caldav.icloud.com`、`www.icloud.com.cn`、`uts-api.itunes.apple.com` | Apple出口 |
 | `apps.apple.com`、`music.apple.com`、`updates.cdn-apple.com` | Apple出口 |
 | `*.apple-mapkit.com`（地图服务）、`token.safebrowsing.apple`（Safari 欺诈网站警告）、`app-site-association.networking.apple`（App 通用链接） | Apple出口 |
 | `www.12306.cn` | 交给其他规则或主配置 |
