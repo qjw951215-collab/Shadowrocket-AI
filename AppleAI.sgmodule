@@ -11,6 +11,7 @@ DOMAIN-SUFFIX,icloud-content.com,DIRECT
 DOMAIN,mask-api.fe2.apple-dns.net,DIRECT
 
 DOMAIN,guzzoni.apple.com,{{{固定出口}}}
+DOMAIN,guzzoni-apple-com.v.aaplimg.com,{{{固定出口}}}
 DOMAIN-SUFFIX,smoot.apple.com,{{{固定出口}}}
 DOMAIN,apple-relay.cloudflare.com,{{{固定出口}}}
 DOMAIN,apple-relay.fastly-edge.com,{{{固定出口}}}
@@ -20,7 +21,7 @@ DOMAIN,apple-relay.akamaized.net,{{{固定出口}}}
 DOMAIN,apple-relay.mask.apple-dns.net,{{{固定出口}}}
 DOMAIN,apple-carry-relay.cloudflare.com,{{{固定出口}}}
 DOMAIN,api-siri-prod.apple.com,{{{固定出口}}}
-DOMAIN,seed.siri.apple.com,{{{固定出口}}}
+DOMAIN-SUFFIX,siri.apple.com,{{{固定出口}}}
 DOMAIN,gspe1-ssl.ls.apple.com,{{{固定出口}}}
 DOMAIN,humb.apple.com,{{{固定出口}}}
 
