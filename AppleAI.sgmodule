@@ -4,15 +4,22 @@
 #!arguments-desc=固定出口：填写完整节点名或手动策略组名，保留空格和符号。默认 PROXY 跟随首页节点。
 
 [Rule]
+# iCloud
 DOMAIN-SUFFIX,icloud.com,{{{固定出口}}}
 DOMAIN-SUFFIX,icloud.com.cn,{{{固定出口}}}
 DOMAIN-SUFFIX,icloudcdn.com,{{{固定出口}}}
 DOMAIN-SUFFIX,icloud-content.com,{{{固定出口}}}
 DOMAIN,mask-api.fe2.apple-dns.net,{{{固定出口}}}
 
+# Siri 与 Apple 搜索
 DOMAIN,guzzoni.apple.com,{{{固定出口}}}
 DOMAIN,guzzoni-apple-com.v.aaplimg.com,{{{固定出口}}}
 DOMAIN-SUFFIX,smoot.apple.com,{{{固定出口}}}
+DOMAIN,api-siri-prod.apple.com,{{{固定出口}}}
+DOMAIN-SUFFIX,siri.apple.com,{{{固定出口}}}
+DOMAIN,gspe1-ssl.ls.apple.com,{{{固定出口}}}
+
+# Apple Intelligence 与中继
 DOMAIN,apple-relay.cloudflare.com,{{{固定出口}}}
 DOMAIN,apple-relay.fastly-edge.com,{{{固定出口}}}
 DOMAIN,apple-relay.apple.com,{{{固定出口}}}
@@ -20,9 +27,6 @@ DOMAIN,cp4.cloudflare.com,{{{固定出口}}}
 DOMAIN,apple-relay.akamaized.net,{{{固定出口}}}
 DOMAIN,apple-relay.mask.apple-dns.net,{{{固定出口}}}
 DOMAIN,apple-carry-relay.cloudflare.com,{{{固定出口}}}
-DOMAIN,api-siri-prod.apple.com,{{{固定出口}}}
-DOMAIN-SUFFIX,siri.apple.com,{{{固定出口}}}
-DOMAIN,gspe1-ssl.ls.apple.com,{{{固定出口}}}
 DOMAIN,humb.apple.com,{{{固定出口}}}
 
 # OpenAI / ChatGPT
@@ -32,14 +36,9 @@ DOMAIN-SUFFIX,oaistatic.com,{{{固定出口}}}
 DOMAIN-SUFFIX,oaiusercontent.com,{{{固定出口}}}
 DOMAIN-SUFFIX,oaistatsig.com,{{{固定出口}}}
 DOMAIN-SUFFIX,chat.com,{{{固定出口}}}
-DOMAIN,api.openai.com,{{{固定出口}}}
-DOMAIN,platform.openai.com,{{{固定出口}}}
-DOMAIN,cdn.platform.openai.com,{{{固定出口}}}
 DOMAIN,cdn.openaimerge.com,{{{固定出口}}}
-DOMAIN-SUFFIX,auth.openai.com,{{{固定出口}}}
-DOMAIN,auth0.openai.com,{{{固定出口}}}
-DOMAIN,setup.auth.openai.com,{{{固定出口}}}
-DOMAIN,ws.chatgpt.com,{{{固定出口}}}
+
+# 登录、验证和其他共享服务
 DOMAIN,challenges.cloudflare.com,{{{固定出口}}}
 DOMAIN-SUFFIX,workos.com,{{{固定出口}}}
 DOMAIN-SUFFIX,workoscdn.com,{{{固定出口}}}

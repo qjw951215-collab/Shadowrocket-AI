@@ -19,8 +19,23 @@ https://raw.githubusercontent.com/qjw951215-collab/Shadowrocket-AI/main/AppleAI.
 
 部分定位、验证和支付域名也走该节点，可能影响其他应用。请在客户端更新模块以获取最新版本。规则无法保证节点可用或设备支持 ChatGPT 扩展。
 
+## 验证分流
+
+进入 Shadowrocket 的 **配置 → 测试规则**，按下面的例子核对命中的策略。填写节点名后，实际出口还要在连接记录中确认。
+
+| 测试域名 | 预期结果 |
+| --- | --- |
+| `guzzoni.apple.com`、`seed.siri.apple.com`、`cp4.cloudflare.com` | 使用「固定出口」 |
+| `gateway.icloud.com`、`www.icloud.com.cn` | 使用「固定出口」。若后者显示直连，请检查模块顺序 |
+| `api.openai.com`、`setup.auth.openai.com`、`ws.chatgpt.com` | 由 `openai.com` 和 `chatgpt.com` 后缀规则覆盖 |
+| `www.12306.cn`、`www.apple.com` | 交给其他规则或主配置 |
+
+规则测试只能检查匹配结果。它无法验证节点连通性、Apple 服务可用性或 Siri AI 每日额度。
+
 ## 更新机制
 
-[工作流](.github/workflows/shadowrocket.yml) 每天北京时间 04:17 检查 Apple 和 OpenAI 网络文档，在固定规则基础上合并允许范围内的域名。抓取失败时保留上次版本。可在 Actions → Update Shadowrocket 手动运行。
+[工作流](.github/workflows/shadowrocket.yml) 每天北京时间 04:17 检查 Apple 和 OpenAI 网络文档，在固定规则基础上合并允许范围内的域名。抓取失败或测试未通过时保留上次版本。可在 Actions → Update Shadowrocket 手动运行。
 
 更换节点只需修改本机模块参数。仓库自动更新时保留参数模板，更新后请核对实际出口。
+
+固定规则维护在 [build.py](build.py)。本地运行 `python3 build.py && python3 -m unittest -v` 可重新生成并测试模块。测试覆盖域名边界、重复匹配、节点参数和文档格式异常。

@@ -2,7 +2,7 @@ name: Update Shadowrocket
 on:
   push:
     branches: [main]
-    paths: ['.github/workflows/shadowrocket.yml']
+    paths: ['.github/workflows/shadowrocket.yml', 'build.py', 'test_build.py']
   schedule:
     - cron: '17 20 * * *'
   workflow_dispatch:
@@ -11,109 +11,16 @@ permissions:
 concurrency: shadowrocket-update
 jobs:
   update:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
-      - name: Collect official domains
+      - name: Generate and check routing rules
         shell: bash
         run: |
-          python3 - <<'PY' >> "$GITHUB_STEP_SUMMARY"
-          import re
-          from pathlib import Path
-          from urllib.request import Request, urlopen
-
-          def hosts(url, marker):
-              with urlopen(Request(url, headers={"User-Agent":"Mozilla/5.0"}), timeout=35) as r:
-                  page = r.read().decode()
-              groups = re.findall(r'<(table|ul)\b[^>]*>(.*?)</\1>', page, re.S | re.I)
-              block = next(body for _, body in groups if marker in body)
-              names = {s.lower() for s in re.sub('<[^>]+>', ' ', block).split()
-                       if re.fullmatch(r'(?:\*\.)?(?:[a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}', s)}
-              if not 3 <= len(names) <= 150:
-                  raise ValueError("Unexpected domain list")
-              return names
-
-          apple = hosts("https://support.apple.com/en-us/101555", "apple-relay.apple.com")
-          openai = hosts("https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps", "*.oaistatic.com")
-          rules = """
-          DOMAIN,apple-relay.cloudflare.com
-          DOMAIN,apple-relay.fastly-edge.com
-          DOMAIN,apple-relay.apple.com
-          DOMAIN,cp4.cloudflare.com
-          DOMAIN,apple-relay.akamaized.net
-          DOMAIN,apple-relay.mask.apple-dns.net
-          DOMAIN,apple-carry-relay.cloudflare.com
-          DOMAIN,api-siri-prod.apple.com
-          DOMAIN-SUFFIX,siri.apple.com
-          DOMAIN,gspe1-ssl.ls.apple.com
-          DOMAIN,humb.apple.com
-          DOMAIN-SUFFIX,openai.com
-          DOMAIN-SUFFIX,chatgpt.com
-          DOMAIN-SUFFIX,oaistatic.com
-          DOMAIN-SUFFIX,oaiusercontent.com
-          DOMAIN-SUFFIX,oaistatsig.com
-          DOMAIN-SUFFIX,chat.com
-          DOMAIN,api.openai.com
-          DOMAIN,platform.openai.com
-          DOMAIN,cdn.platform.openai.com
-          DOMAIN,cdn.openaimerge.com
-          DOMAIN-SUFFIX,auth.openai.com
-          DOMAIN,auth0.openai.com
-          DOMAIN,setup.auth.openai.com
-          DOMAIN,ws.chatgpt.com
-          DOMAIN,challenges.cloudflare.com
-          DOMAIN-SUFFIX,workos.com
-          DOMAIN-SUFFIX,workoscdn.com
-          DOMAIN,workos.imgix.net
-          DOMAIN,js.stripe.com
-          DOMAIN,rum.browser-intake-datadoghq.com
-          DOMAIN,o207216.ingest.sentry.io
-          DOMAIN,o33249.ingest.sentry.io
-          """.split()
-          def matches(name, roots):
-              return any(name == root or name.endswith("." + root) for root in roots)
-
-          for source, roots in [(apple, ["apple.com"]),
-                                (openai, ["openai.com", "chatgpt.com", "oaistatic.com",
-                                          "oaiusercontent.com", "oaistatsig.com", "openaimerge.com"])]:
-              for host in sorted(source):
-                  name = host.removeprefix("*.")
-                  if matches(name, ["guzzoni.apple.com", "smoot.apple.com"]):
-                      continue
-                  wildcard = name != host
-                  if matches(name, [r.split(",")[1] for r in rules if r.startswith("DOMAIN-SUFFIX,")]):
-                      continue
-                  if not wildcard and "DOMAIN," + name in rules:
-                      continue
-                  if not matches(name, roots) or name in ("apple.com", "icloud.com"):
-                      print("Review:", host)
-                      continue
-                  rules.append(("DOMAIN-SUFFIX," if wildcard else "DOMAIN,") + name)
-          node = "{{{固定出口}}}"
-          module = [
-              "#!name=Siri AI + OpenAI",
-              "#!desc=iCloud、Siri 与 ChatGPT 共用代理，可在编辑参数中更换节点",
-              "#!arguments=固定出口:PROXY",
-              "#!arguments-desc=固定出口：填写完整节点名或手动策略组名，保留空格和符号。默认 PROXY 跟随首页节点。",
-              "",
-              "[Rule]",
-              f"DOMAIN-SUFFIX,icloud.com,{node}",
-              f"DOMAIN-SUFFIX,icloud.com.cn,{node}",
-              f"DOMAIN-SUFFIX,icloudcdn.com,{node}",
-              f"DOMAIN-SUFFIX,icloud-content.com,{node}",
-              f"DOMAIN,mask-api.fe2.apple-dns.net,{node}",
-              "",
-              f"DOMAIN,guzzoni.apple.com,{node}",
-              f"DOMAIN,guzzoni-apple-com.v.aaplimg.com,{node}",
-              f"DOMAIN-SUFFIX,smoot.apple.com,{node}",
-          ]
-          for rule in rules:
-              if rule == "DOMAIN-SUFFIX,openai.com":
-                  module.extend(["", "# OpenAI / ChatGPT"])
-              module.append(f"{rule},{node}")
-          Path("AppleAI.sgmodule").write_text("\n".join(module) + "\n", encoding="utf-8")
-          PY
+          python3 build.py | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 -m unittest -v
       - name: Publish changes
         run: |
           git add AppleAI.sgmodule
