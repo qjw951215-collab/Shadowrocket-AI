@@ -53,6 +53,9 @@ DOMAIN-SUFFIX,icloudcdn.com,{{{Apple出口}}}
 DOMAIN-SUFFIX,icloud-content.com,{{{Apple出口}}}
 DOMAIN-SUFFIX,apple-cloudkit.com,{{{Apple出口}}}
 DOMAIN-SUFFIX,apple-livephotoskit.com,{{{Apple出口}}}
+DOMAIN-SUFFIX,apple-mapkit.com,{{{Apple出口}}}
+DOMAIN,token.safebrowsing.apple,{{{Apple出口}}}
+DOMAIN,app-site-association.networking.apple,{{{Apple出口}}}
 DOMAIN-SUFFIX,apzones.com,{{{Apple出口}}}
 DOMAIN-SUFFIX,me.com,{{{Apple出口}}}
 DOMAIN-SUFFIX,mac.com,{{{Apple出口}}}

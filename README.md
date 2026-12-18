@@ -1,6 +1,6 @@
 # Shadowrocket · Siri AI 和 Apple 服务双出口
 
-两项参数均默认为 `PROXY`，使用首页选择的代理。填入不同节点名或手动策略组名即可分开选择，无需在仓库中配置节点。
+两项参数默认为 `PROXY`，跟随首页选择的代理。要分开走两个节点，直接在「编辑参数」里分别填写本机节点的完整名称，无需创建代理分组。
 
 | 编辑参数 | 负责的服务 | 默认值 |
 | --- | --- | --- |
@@ -20,6 +20,8 @@ https://raw.githubusercontent.com/qjw951215-collab/Shadowrocket-AI/main/AppleAI.
 3. 保存并启用模块，首页「全局路由」选择 **配置**，断开并重新连接。若同时使用其他模块，从上到下排为 **综合去广告 → Siri AI + OpenAI → 国内直连**，避免 `.cn` 直连规则优先匹配。
 4. 在 **配置 → 测试规则** 检查匹配结果，再到连接记录核对实际出口。若节点改名或失效，请重新检查参数。
 
+可选的「代理分组」入口在 **配置 → 当前使用的配置文件右侧 ⓘ → 代理分组 → ＋**。如果没有这个入口，直接填节点名即可。
+
 两项都填 `PROXY` 时通常使用同一首页节点。要保持 AI 的独立出口，可只把「固定出口」填成指定节点名。照片同步、备份和系统更新可能消耗较多代理流量，如需普通 Apple 服务直连，可把「Apple出口」单独改为 `DIRECT`。
 
 ## 检查分流
@@ -33,6 +35,7 @@ Siri AI 规则排在普通 Apple 规则前面。部分地区判断、登录验�
 | `api.openai.com`、`chatgpt.com` | 固定出口 |
 | `gateway.icloud.com`、`www.icloud.com.cn`、`uts-api.itunes.apple.com` | Apple出口 |
 | `apps.apple.com`、`music.apple.com`、`updates.cdn-apple.com` | Apple出口 |
+| `*.apple-mapkit.com`（地图服务）、`token.safebrowsing.apple`（Safari 欺诈网站警告）、`app-site-association.networking.apple`（App 通用链接） | Apple出口 |
 | `www.12306.cn` | 交给其他规则或主配置 |
 
 规则测试只能检查匹配结果。它无法验证节点连通性、Apple 服务可用性或 Siri AI 每日额度。

@@ -70,13 +70,23 @@ class SubscriptionTests(unittest.TestCase):
         for name in hosts:
             self.assertEqual(lookup(self.rules, name), build.APPLE_POLICY, name)
 
+    def test_mapkit_safari_and_universal_links(self):
+        for name in ("apple-mapkit.com", "example.apple-mapkit.com",
+                     "token.safebrowsing.apple", "app-site-association.networking.apple"):
+            self.assertEqual(lookup(self.rules, name), build.APPLE_POLICY, name)
+        for name in ("notapple-mapkit.com", "apple-mapkit.com.example.org",
+                     "other.safebrowsing.apple", "other.networking.apple"):
+            self.assertIsNone(lookup(self.rules, name), name)
+
     def test_independent_choices(self):
         for ai, apple in [("PROXY", "PROXY"), ("AI", "Apple"), ("AI", "DIRECT"),
-                          ("🇺🇸 测试节点 01-[中继]", "PROXY"), ("PROXY", "测试节点 02")]:
+                          ("🇺🇸 测试节点 01-[中继]", "PROXY"), ("PROXY", "测试节点 02"), ("测试节点 01", "测试节点 02")]:
             rules = parse(self.module.replace(build.AI_POLICY, ai).replace(build.APPLE_POLICY, apple))
             for name in ("apple-relay.apple.com", "guzzoni.apple.com", "chatgpt.com"):
                 self.assertEqual(lookup(rules, name), ai)
-            for name in ("gateway.icloud.com", "music.apple.com", "apps.apple.com"):
+            for name in ("gateway.icloud.com", "music.apple.com", "apps.apple.com",
+                         "token.safebrowsing.apple", "app-site-association.networking.apple",
+                         "example.apple-mapkit.com"):
                 self.assertEqual(lookup(rules, name), apple)
 
     def test_unrelated_domains(self):

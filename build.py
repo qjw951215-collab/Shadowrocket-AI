@@ -68,6 +68,9 @@ DOMAIN-SUFFIX,icloudcdn.com
 DOMAIN-SUFFIX,icloud-content.com
 DOMAIN-SUFFIX,apple-cloudkit.com
 DOMAIN-SUFFIX,apple-livephotoskit.com
+DOMAIN-SUFFIX,apple-mapkit.com
+DOMAIN,token.safebrowsing.apple
+DOMAIN,app-site-association.networking.apple
 DOMAIN-SUFFIX,apzones.com
 DOMAIN-SUFFIX,me.com
 DOMAIN-SUFFIX,mac.com
