@@ -29,16 +29,6 @@ https://raw.githubusercontent.com/qjw951215-collab/Shadowrocket-AI/main/AppleAI.
 
 两项都填 `PROXY` 时通常使用同一首页节点。要保持 AI 的独立出口，可只把「固定出口」填成指定节点名。照片同步、备份和系统更新可能消耗较多代理流量，如需普通 Apple 服务直连，可把「Apple出口」单独改为 `DIRECT`。
 
-## 更新下载直连版（独立订阅）
-
-如果普通 Apple 流量全走直连会影响 Siri，而两个出口走同一可用节点时正常，可改用这一版：
-
-```text
-https://raw.githubusercontent.com/qjw951215-collab/Shadowrocket-AI/main/AppleAI-Update-Direct.sgmodule
-```
-
-与普通版同步更新。只让 `updates.cdn-apple.com` 和 `updates-http.cdn-apple.com` 直连；其他匹配不变。两个参数默认 `PROXY`，跟随首页节点，也可分别指定节点。导入后只启用一个 Siri 模块。此设置不保证特定 Apple 账户或地区获得 Siri AI。
-
 ## Apple 出口直连时
 
 把「Apple出口」设置为 `DIRECT` 时，以下 6 条规则仍使用「固定出口」，与原版 Siri 分流保持一致。只对 `ubiq.icloud.com` 使用后缀匹配，其余 5 条仅匹配列出的主机。
