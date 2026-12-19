@@ -116,6 +116,20 @@ class SubscriptionTests(unittest.TestCase):
         for name in ("test.guzzoni.apple.com", "www.apple.com"):
             self.assertEqual(lookup(rules, name), build.APPLE_POLICY)
 
+    def test_update_direct_variant_is_generated_and_isolated(self):
+        variant = build.DIRECT_OUTPUT.read_text(encoding="utf-8")
+        self.assertEqual(variant, build.update_direct_variant(self.module))
+        self.assertIn("#!arguments=固定出口:PROXY,Apple出口:PROXY\n", variant)
+        candidate = parse(variant)
+        self.assertEqual(candidate[:2], [["DOMAIN", h, "DIRECT"] for h in build.DIRECT_UPDATE_HOSTS])
+        self.assertEqual(candidate[2:], self.rules)
+        hosts = {host for _, host, _ in self.rules} | {"example." + host for _, host, _ in self.rules}
+        hosts |= {"updates.cdn-apple.com.example.org", "evilupdates.cdn-apple.com",
+                  "updates.cdn-apple.com", "updates-http.cdn-apple.com"}
+        for host in hosts:
+            expected = "DIRECT" if host in build.DIRECT_UPDATE_HOSTS else lookup(self.rules, host)
+            self.assertEqual(lookup(candidate, host), expected, host)
+
     def test_source_format(self):
         page = "<ul><li>*.openai.com</li><li>*.oaistatic.com</li><li>chatgpt.com</li></ul>"
         self.assertEqual(build.extract(page, "*.oaistatic.com"),

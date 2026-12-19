@@ -4,6 +4,8 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 
 OUTPUT = Path("AppleAI.sgmodule")
+DIRECT_OUTPUT = Path("AppleAI-Update-Direct.sgmodule")
+DIRECT_UPDATE_HOSTS = ("updates.cdn-apple.com", "updates-http.cdn-apple.com")
 APPLE_URL = "https://support.apple.com/en-us/101555"
 OPENAI_URL = "https://help.openai.com/en/articles/9247338-network-recommendations-for-chatgpt-errors-on-web-and-apps"
 HOST = re.compile(r"(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}")
@@ -153,7 +155,22 @@ def generate(apple, openai):
     return "\n".join(lines) + "\n"
 
 
+def update_direct_variant(base):
+    """Keep both standard parameters; change only exact software-download hosts."""
+    base = re.sub(r"^#!name=.*$", "#!name=Siri AI · 更新下载直连", base, count=1, flags=re.M)
+    base = re.sub(r"^#!desc=.*$", "#!desc=保留 Siri 与 iCloud 的原有出口，仅让两个系统更新下载域名直连",
+                  base, count=1, flags=re.M)
+    anchor = "[Rule]\n"
+    if base.count(anchor) != 1:
+        raise ValueError("Unexpected module structure")
+    exceptions = "".join(f"DOMAIN,{host},DIRECT\n" for host in DIRECT_UPDATE_HOSTS)
+    return base.replace(anchor, anchor + "\n# Apple 系统更新下载（精确匹配）\n" + exceptions, 1)
+
+
 if __name__ == "__main__":
     apple = fetch(APPLE_URL, "apple-relay.apple.com")
     openai = fetch(OPENAI_URL, "*.oaistatic.com")
-    OUTPUT.write_text(generate(apple, openai), encoding="utf-8")
+    base = generate(apple, openai)
+    variant = update_direct_variant(base)
+    OUTPUT.write_text(base, encoding="utf-8")
+    DIRECT_OUTPUT.write_text(variant, encoding="utf-8")
