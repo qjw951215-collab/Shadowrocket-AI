@@ -1,5 +1,7 @@
 # Shadowrocket · Siri AI 和 Apple 服务双出口
 
+[项目与订阅总目录](https://github.com/qjw951215-collab/OpenClash-Loon-Rules#项目与订阅总目录) / 规则源 · Siri 和 ChatGPT · [Stash 版](https://github.com/qjw951215-collab/Apple-ai)
+
 Shadowrocket module for separate Siri, Apple Intelligence, ChatGPT and Apple service routing using configurable outbound policies.
 
 **快速入口 / Quick links：** [模块订阅](https://raw.githubusercontent.com/qjw951215-collab/Shadowrocket-AI/main/AppleAI.sgmodule) · [Stash 对应版](https://github.com/qjw951215-collab/Apple-ai)
